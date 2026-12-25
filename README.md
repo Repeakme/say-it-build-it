@@ -9,9 +9,10 @@ Skills for building what you want to build! Made for AI agents, and for people w
 | Skill | You bring | You get |
 |---|---|---|
 | [jargon-translator](skills/jargon-translator/SKILL.md) | "It keeps sliding after I let go" | The proper term, plus a prompt or report that uses it |
-| [project-creator](skills/project-creator/SKILL.md) | One goal | A plan, parallel agent teams, and a finished result that has been tested |
+| [project-creator](skills/project-creator/SKILL.md) | One goal | A finished, tested result, with ideas you didn't think to ask for |
+| [verify-anything](skills/verify-anything/SKILL.md) | Something you made | What works, what's broken, and what couldn't be checked |
 
-They work well together: translate the idea first, then build it.
+They work well together: translate the idea, build it, then check it.
 
 ### jargon-translator
 
@@ -27,30 +28,53 @@ It asks when two terms could fit, and marks missing details as `[not specified]`
 
 ### project-creator
 
-Takes an idea and works out what you really meant, not just what you typed.
+Turns an idea into finished work, with a team you can watch. It protects the core of your idea and plays freely with everything around it.
 
-1. **Reads you.** It writes down what you asked for, what you're really after, and what you didn't say.
-2. **Researches first.** Great examples, insider knowledge, and the rules or bans people miss.
-3. **Picks an approach for the job.** A game, an app, a business plan and a research question are each run differently.
-4. **Equips specialists.** Each gets craft notes, an example to match, traps to avoid and a check to run. Only telling an agent "you are an expert" [doesn't reliably help accuracy](https://arxiv.org/abs/2512.05858).
-5. **Shows you the team.** A cast list, short updates, and credits for who did what.
-6. **Brings in outside critics.** A new version is kept only if it beats the old one.
+1. **Sizes the job.** Small things stay small. Bigger ones get a team.
+2. **Builds a strong first version** from your exact words, and shows it to you early.
+3. **Dreams.** It lists features you might love but didn't ask for, and builds the best few.
+4. **Sends in fresh eyes.** A critic tries to break it while a fact checker opens the sources.
+5. **Fixes what they prove,** and ships the new version only if it beats the first.
+6. **Shows you the team:** who is doing what, on which model, with before and after.
 
-It invents ideas and design freely and logs its guesses. It is told never to make up facts, sources or test results, and to ask before spending, publishing, sending or deleting.
+Each job goes to the model that suits it: Opus builds and critiques, Sonnet checks facts, Haiku finds and sorts.
 
-**See the difference.** Both of these came from the same request: *"make me an app that helps me wind down at night. i always end up scrolling til 1am. i want it to feel like someone's turning the lights off for me, not another habit tracker that guilts me"*
+It may invent ideas, never facts, sources or test results. It is told to ask before spending, publishing, sending or deleting.
+
+**Does it beat a plain prompt?** Sometimes, and we kept the losses in. Two AI judges per row scored out of 60 without knowing which was which. Same request each time.
+
+| Request | Version | With | Without | Judges chose |
+|---|---|---|---|---|
+| "What to cook tonight" phone page | Sized to the job | 52, 51 | 45, 44 | The skill, both |
+| 4-week coding club kit | Team planned up front | 45, 48 | 50, 47 | Plain, both |
+| Same kit, after fixes | One builder, more coverage | 43, 45 | 50, 48 | Plain, both |
+| Pressure washing business kit | Build first, then critique | 47, 48 | 39, 40 | The skill, both, about 90% sure |
+
+The losses are why it now builds first and critiques after. Read these as a good sign, not proof:
+
+- Each row is one run, judged by AI.
+- In the last row, the judges saw the kit just before one small final change.
+- The newest parts (dreams, first look, team board) have not been tested yet.
+- On bigger jobs it uses roughly 3 to 4 times as much as a plain prompt, and takes longer.
+
+**Examples from the first version.** Both came from the same request: *"make me an app that helps me wind down at night. i always end up scrolling til 1am. i want it to feel like someone's turning the lights off for me, not another habit tracker that guilts me"*
 
 - [With the skill](examples/lights-out-with-skill.html): you're in your own bed, watching the hall go dark.
 - [Without it](examples/lights-out-without-skill.html): a charming dollhouse, seen from outside.
 
-**Blind comparisons, same request with and without the skill** (AI judges):
+Judges preferred the skill for that app (3 of 3) and for a hot sauce business plan (2 of 2). The app result was flattered, because the skill's text then held a similar example, since removed. An earlier game is [here](examples/lighthouse-game.html).
 
-| Request | With | Without | Judges |
-|---|---|---|---|
-| Wind-down app | 42 to 42.5 of 50 | 35.5 to 36.5 | 3 of 3 chose the skill, 77% sure |
-| Hot sauce business plan | 47 and 48.5 of 60 | 43 | 2 of 2 chose the skill, about 60% sure |
+### verify-anything
 
-These are two requests with one run each, so treat them as a good sign, not proof. The app result is also flattered: the skill's text then held an example about dimming lights like a theatre, which matched that request and shows up in the app's plan. That example is gone. The skill has been revised since and not retested. It is also much slower: the app took about 90 minutes instead of 10, partly from slow image rendering. An earlier game made with the first versions is [here](examples/lighthouse-game.html).
+Checks that work does its job by using it the way a real person would. Reading it over doesn't count.
+
+It covers apps, code, plans, research, numbers, documents, designs, skills and how-tos. For each one it sets a pass or fail finish line, tries to break the work, and says plainly what it couldn't check. If a project has its own `verify` skill, it uses that first.
+
+> **You:** Is this plan right?
+>
+> **It finds:** the demo and the text-message registration are set for the same week, but approval can take weeks.
+
+In one self-test it found mistakes planted in a plan, a table, a script, a guide and an email. The tester planted them itself, so that is weak evidence. For medical, legal, money or safety work, have a qualified person check it too.
 
 ## Install
 
@@ -59,7 +83,7 @@ These are two requests with one run each, so treat them as a good sign, not proo
 **Claude Code, Cursor, Codex and others:**
 
 ```bash
-npx skills add Repeakme/say-it-buildit
+npx skills add Repeakme/say-it-build-it
 ```
 
 Then ask in your own words, or name the skill: "project creator: build me a study app".
@@ -72,7 +96,7 @@ New skills go in `skills/<name>/SKILL.md`, with a name and a one-line descriptio
 
 ## Credits
 
-project-creator was informed by ideas in [pstack](https://github.com/backnotprop/pstack) by Lauren Tan, [Superpowers](https://github.com/obra/superpowers) by Jesse Vincent, [Addy Osmani's agent skills](https://github.com/addyosmani/agent-skills) and [Opus 5.6 guide](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/), and Anthropic's posts on [multi-agent research](https://www.anthropic.com/engineering/multi-agent-research-system) and [long-running app building](https://www.anthropic.com/engineering/harness-design-long-running-apps). This is an independent project, not affiliated with any of them.
+The first project-creator was informed by ideas in [pstack](https://github.com/backnotprop/pstack) by Lauren Tan, [Superpowers](https://github.com/obra/superpowers) by Jesse Vincent, [Addy Osmani's agent skills](https://github.com/addyosmani/agent-skills) and [Opus 5.6 guide](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/), and Anthropic's posts on [multi-agent research](https://www.anthropic.com/engineering/multi-agent-research-system) and [long-running app building](https://www.anthropic.com/engineering/harness-design-long-running-apps). The current version also draws on Anthropic's guidance on [when to use multi-agent systems](https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them) and [writing skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices), and a [study of when subagents help](https://arxiv.org/pdf/2609.19759). This is an independent project, not affiliated with any of them.
 
 ## License
 
